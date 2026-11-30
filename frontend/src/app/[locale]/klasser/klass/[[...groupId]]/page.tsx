@@ -72,7 +72,7 @@ export default function Page() {
   useEffect(() => {
     const riffleArray: Riffle[] = [];
 
-    classes.data.filter((c) => {
+    (classes?.data ?? []).forEach((c) => {
       riffleArray.push({
         id: c.groupId,
         link: `/klasser/klass/${c.groupId}`,
