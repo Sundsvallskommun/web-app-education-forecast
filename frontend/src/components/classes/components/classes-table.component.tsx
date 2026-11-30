@@ -47,8 +47,10 @@ export const ClassesTable: React.FC = () => {
   useEffect(() => {
     const tableArr: IClasses[] = [];
 
-    if (myClasses.data.length !== 0) {
-      myClasses.data.map((c) => {
+    const classes = myClasses?.data ?? [];
+
+    if (classes.length !== 0) {
+      classes.map((c) => {
         const numberNotFilledIn =
           (c?.totalPupils || 0) - (c?.approvedPupils || 0) - (c?.warningPupils || 0) - (c?.unapprovedPupils || 0);
         tableArr.push({
@@ -157,32 +159,28 @@ export const ClassesTable: React.FC = () => {
           <Table.Column>
             <div className="flex max-w-[300px] items-center gap-2">
               <span className="ml-8">
-                {g.teachers &&
-                  Array.isArray(g.teachers) &&
-                  g.teachers.map((t) => {
-                    const fullName = `${t.givenname} ${t.lastname}`;
-                    const nameArr = fullName.split('');
-                    const initials = nameArr.filter(function (char) {
-                      return /[A-Z]/.test(char);
-                    });
+                {/* The API can return null entries in the teachers list, so they are filtered out first. */}
+                {Array.isArray(g.teachers) &&
+                  g.teachers
+                    .filter((t) => !!t)
+                    .map((t, teacherIdx, teachers) => {
+                      const fullName = `${t.givenname ?? ''} ${t.lastname ?? ''}`;
+                      const nameArr = fullName.split('');
+                      const initials = nameArr.filter(function (char) {
+                        return /[A-Z]/.test(char);
+                      });
 
-                    const secondletterInLastName = t.lastname && t.lastname.split('').slice(1, 2);
-                    const abbreviation = `${initials.join('')}${secondletterInLastName}`;
+                      const secondletterInLastName =
+                        typeof t.lastname === 'string' ? t.lastname.split('').slice(1, 2) : '';
+                      const abbreviation = `${initials.join('')}${secondletterInLastName}`;
 
-                    return t ? (
-                      <span key={`teacher-${t.personId}`}>
-                        {t?.givenname} {t?.lastname} ({abbreviation})
-                        {g.teachers &&
-                          Array.isArray(g.teachers) &&
-                          g.teachers.length > 1 &&
-                          t.personId !== g.teachers[g.teachers.length - 1].personId &&
-                          ','}
-                        {'  '}
-                      </span>
-                    ) : (
-                      '-'
-                    );
-                  })}
+                      return (
+                        <span key={`teacher-${t.personId ?? teacherIdx}`}>
+                          {t.givenname} {t.lastname} ({abbreviation}){teacherIdx < teachers.length - 1 && ','}
+                          {'  '}
+                        </span>
+                      );
+                    })}
               </span>
             </div>
           </Table.Column>
@@ -262,7 +260,7 @@ export const ClassesTable: React.FC = () => {
     );
   });
 
-  return loaded && myClasses.data.length < 1 ? (
+  return loaded && (myClasses?.data?.length ?? 0) < 1 ? (
     <p>Inga sökresultat att visa</p>
   ) : (
     <Table
@@ -280,8 +278,8 @@ export const ClassesTable: React.FC = () => {
           loaded={loaded}
           pageSize={pageSize}
           onChangePageSize={(value) => setValue('pageSize', value)}
-          pages={myClasses.totalPages}
-          activePage={myClasses.pageNumber}
+          pages={myClasses?.totalPages}
+          activePage={myClasses?.pageNumber}
           onChangePage={(page) => {
             setValue('page', page === 1 ? 1 : page);
           }}
