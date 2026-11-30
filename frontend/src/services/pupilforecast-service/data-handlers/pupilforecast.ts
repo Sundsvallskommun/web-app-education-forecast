@@ -66,7 +66,8 @@ export const handleGetMetaGroupResponse: (res: ApiResponse<MetaGroup>) => MetaGr
   pageSize: res.data.pageSize,
   totalRecords: res.data.totalRecords,
   totalPages: res.data.totalPages,
-  data: res.data.data,
+  // Tables read data.length directly, so a missing list must never reach the store.
+  data: res.data.data ?? [],
 });
 
 export const handleGetPupil: (res: ApiResponse<Pupil>) => Pupil = (res) => ({

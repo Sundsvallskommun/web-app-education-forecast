@@ -13,7 +13,13 @@ interface TableFooterProps {
 }
 
 export const TableFooter: React.FC<TableFooterProps> = (props) => {
-  const { loaded, onChangePage, onChangePageSize, onChangeRowHeight, pageSize, pages, rowHeight, activePage } = props;
+  const { loaded, onChangePage, onChangePageSize, onChangeRowHeight, pageSize, rowHeight } = props;
+
+  // Pagination builds an array from the page count and throws on anything but a positive whole
+  // number (e.g. NaN or Infinity when page size is 0, or a missing value from the API).
+  const pages = Number.isInteger(props.pages) && props.pages > 0 ? props.pages : 1;
+  const activePage =
+    Number.isInteger(props.activePage) && props.activePage > 0 ? Math.min(props.activePage, pages) : 1;
 
   return (
     <>

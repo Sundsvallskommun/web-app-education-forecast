@@ -81,7 +81,7 @@ export const GeneralForecastInfo: React.FC<GeneralForecastInfoProps> = ({ callba
   }
 
   if (CLASSES) {
-    myClasses.data.forEach((g) => {
+    (myClasses?.data ?? []).forEach((g) => {
       const notFilledIn =
         (g?.totalPupils || 0) - (g?.approvedPupils || 0) - (g?.warningPupils || 0) - (g?.unapprovedPupils || 0);
       numberOfNotFilledIn += notFilledIn;

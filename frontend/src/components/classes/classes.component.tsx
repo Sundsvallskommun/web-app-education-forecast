@@ -45,7 +45,8 @@ export const Classes: React.FC<ClassesProps> = ({ pageTitle, classQueries }) => 
 
   const toastMessage = useSnackbar();
 
-  const fullTitle = myClasses && myClasses.data.length !== 0 ? `${pageTitle} (${myClasses.data.length})` : pageTitle;
+  const numberOfClasses = myClasses?.data?.length ?? 0;
+  const fullTitle = numberOfClasses !== 0 ? `${pageTitle} (${numberOfClasses})` : pageTitle;
 
   const tableForm = useForm<ClassesTableForm>({
     defaultValues: {
