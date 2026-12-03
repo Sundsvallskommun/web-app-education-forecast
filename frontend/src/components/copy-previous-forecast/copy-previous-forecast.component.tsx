@@ -32,18 +32,20 @@ export const CopyPreviousForecast: React.FC<ICopyPreviousForecast> = ({ syllabus
     setisOpen(false);
   };
 
+  // The period list is empty until it has been fetched (and stays empty if the API returns none),
+  // so the last period must be read with optional chaining. Re-evaluated when the list arrives.
   useEffect(() => {
     if (
       currentDate >= new Date(`${new Date().getFullYear()}-07-01`) &&
-      currentDate < new Date(allPeriods[allPeriods.length - 1].startDate) &&
-      currentDate < new Date(selectedPeriod.startDate)
+      currentDate < new Date(allPeriods[allPeriods.length - 1]?.startDate) &&
+      currentDate < new Date(selectedPeriod?.startDate)
     ) {
       setSummerPeriod(true);
     } else {
       setSummerPeriod(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedPeriod]);
+  }, [selectedPeriod, allPeriods]);
 
   const onCopyHandler = async () => {
     if (subject[0].groupId) {
@@ -73,19 +75,6 @@ export const CopyPreviousForecast: React.FC<ICopyPreviousForecast> = ({ syllabus
       numberOfForecasts++;
     }
   });
-
-  useEffect(() => {
-    if (
-      currentDate >= new Date(`${new Date().getFullYear()}-07-01`) &&
-      currentDate < new Date(allPeriods[allPeriods.length - 1].startDate) &&
-      currentDate < new Date(selectedPeriod.startDate)
-    ) {
-      setSummerPeriod(true);
-    } else {
-      setSummerPeriod(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedPeriod]);
 
   return summerPeriod ? (
     <></>

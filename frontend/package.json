@@ -53,7 +53,7 @@
     "autoprefixer": "^10.4.21",
     "babel-jest": "^30.2.0",
     "cross-env": "^10.1.0",
-    "cypress": "^15.4.0",
+    "cypress": "^15.21.2",
     "envalid": "^8.1.0",
     "eslint": "^9.37.0",
     "eslint-config-next": "16.2.12",
